@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A1+ / A2 EnglishScore-Style Assessment</title>
+<style>
+:root{
+  --bg:#07111f; --card:#101d31; --card2:#13243d; --text:#f4f7fb; --muted:#b8c4d6;
+  --accent:#70e1f5; --accent2:#ffd166; --good:#4ade80; --bad:#fb7185; --line:#27415f;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:radial-gradient(circle at top left,#18345a 0,#07111f 42%,#050914 100%);color:var(--text);min-height:100vh}
+.container{width:min(1050px,94vw);margin:0 auto;padding:22px 0 34px}
+.hero{display:grid;gap:18px;grid-template-columns:1.3fr .7fr;align-items:stretch;margin-top:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 55px rgba(0,0,0,.28);border-radius:28px;padding:24px;backdrop-filter:blur(8px)}
+h1{font-size:clamp(30px,6vw,58px);line-height:.96;margin:0 0 14px;letter-spacing:-1.5px}
+h2{font-size:clamp(24px,4vw,36px);margin:0 0 10px}
+h3{margin:0 0 8px;font-size:20px}
+p{color:var(--muted);line-height:1.55;margin:0 0 12px}.big{font-size:18px}.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.tag{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);padding:8px 11px;border-radius:999px;color:#d9e7ff;font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.stat{border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);padding:14px}.stat b{display:block;font-size:25px;color:white}.btn{border:0;border-radius:18px;padding:14px 18px;font-weight:800;cursor:pointer;color:#07111f;background:linear-gradient(135deg,var(--accent),#8affc1);box-shadow:0 12px 28px rgba(112,225,245,.18);font-size:16px}.btn.secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.15);box-shadow:none}.btn.warn{background:linear-gradient(135deg,var(--accent2),#ff9f1c)}.btn:disabled{opacity:.55;cursor:not-allowed}.hidden{display:none!important}
+.assessment{margin-top:18px}.topbar{position:sticky;top:0;z-index:10;padding:12px 0;background:linear-gradient(180deg,rgba(7,17,31,.98),rgba(7,17,31,.86));backdrop-filter:blur(8px)}.progressWrap{height:12px;background:#0c1a2b;border:1px solid var(--line);border-radius:999px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--good));transition:.25s}.meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 10px;color:#d7e7fb;font-weight:700}.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;background:rgba(112,225,245,.12);border:1px solid rgba(112,225,245,.22);color:#d9fbff;font-size:13px}.questionCard{margin-top:18px}.skillLabel{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.prompt{font-size:clamp(22px,4vw,32px);line-height:1.22;margin:8px 0 18px;font-weight:850}.passage{background:rgba(255,255,255,.06);border-left:5px solid var(--accent);padding:16px;border-radius:18px;margin:0 0 18px;color:#e9f1ff;font-size:18px;line-height:1.6}.choices{display:grid;gap:12px}.choice{width:100%;text-align:left;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:var(--text);padding:16px;border-radius:18px;font-size:18px;cursor:pointer;transition:.15s}.choice:hover{transform:translateY(-1px);border-color:rgba(112,225,245,.5)}.choice.selected{background:rgba(112,225,245,.16);border-color:var(--accent)}.choice:disabled{cursor:not-allowed;opacity:.72;transform:none}.choice.locked{border-color:rgba(255,255,255,.08)}.choice.selected:disabled{opacity:1;background:rgba(112,225,245,.2);border-color:var(--accent);box-shadow:inset 0 0 0 2px rgba(112,225,245,.18)}.choice.correctChoice{background:rgba(74,222,128,.18)!important;border-color:var(--good)!important}.choice.wrongChoice{background:rgba(251,113,133,.16)!important;border-color:var(--bad)!important}.feedbackBox{margin-top:14px;padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.12);font-size:18px;font-weight:850}.feedbackBox.ok{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.45);color:#baf7cc}.feedbackBox.bad{background:rgba(251,113,133,.11);border-color:rgba(251,113,133,.45);color:#ffd0d8}.volumeBtn{padding:10px 12px;border-radius:14px;font-size:14px}.volumeBtn.active{background:linear-gradient(135deg,var(--accent),#8affc1);color:#07111f;border:0}.answerBox{width:100%;min-height:120px;border-radius:20px;border:1px solid rgba(255,255,255,.17);background:#081525;color:white;padding:16px;font-size:20px;line-height:1.4;resize:vertical;outline:none}.nav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:18px}.audioBox{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(255,209,102,.09);border:1px solid rgba(255,209,102,.25);border-radius:18px;padding:14px;margin-bottom:14px}.small{font-size:13px;color:#aebbd0}.resultsGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}.resultCard{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px}.scoreBig{font-size:58px;line-height:1;font-weight:950;color:white;margin:10px 0}.bar{height:13px;background:#091727;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:10px 0}.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--good));border-radius:999px}.review{margin-top:18px}.reviewItem{border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px;margin-bottom:10px;background:rgba(255,255,255,.04)}.correct{color:var(--good);font-weight:800}.wrong{color:var(--bad);font-weight:800}.footerBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.notice{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#dcecff}.levelBadge{font-size:22px;font-weight:900;color:#07111f;background:linear-gradient(135deg,#fff,var(--accent2));display:inline-block;padding:9px 13px;border-radius:14px;margin:4px 0 8px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.card{padding:18px;border-radius:22px}.stats,.resultsGrid{grid-template-columns:1fr}.nav{position:sticky;bottom:0;background:rgba(7,17,31,.96);padding:12px;border-radius:20px;border:1px solid rgba(255,255,255,.1)}.choice{font-size:17px;padding:15px}.prompt{font-size:24px}.passage{font-size:16px}.btn{width:100%}.nav .btn{width:auto;flex:1}.meta{font-size:14px}.container{padding-bottom:90px}}
+@media print{body{background:#fff;color:#111}.card,.resultCard,.reviewItem{box-shadow:none;background:#fff;color:#111;border:1px solid #ccc}.topbar,.footerBtns,#startScreen,#assessmentScreen{display:none!important}p,.small{color:#222}.bar{border:1px solid #777}.bar>span{background:#333}}
+</style>
+</head>
+<body>
+<div class="container">
+  <section id="startScreen" class="hero">
+    <div class="card">
+      <div class="tagrow"><span class="tag">A1+ → A2</span><span class="tag">EnglishScore-style</span><span class="tag">60 questions</span><span class="tag">Mobile friendly</span></div>
+      <h1>English Skills Check</h1>
+      <p class="big">This assessment checks how well students use grammar and vocabulary in real situations. It includes Listening, Reading, Writing and Grammar in Use.</p>
+      <p>Topics: past simple, was/were, past continuous, interrupted actions, used to, some/any, countable and uncountable nouns, much/many, comparatives and superlatives.</p>
+      <div class="tagrow"><span class="tag">No internet required</span><span class="tag">Audio by browser voice</span><span class="tag">Final level report</span><span class="tag">0.0 – 5.0 grade</span></div>
+      <button class="btn" onclick="startTest()">Start assessment</button>
+    </div>
+    <div class="card">
+      <h2>Test map</h2>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>Listening</span></div>
+        <div class="stat"><b>15</b><span>Reading</span></div>
+        <div class="stat"><b>25</b><span>Grammar in Use</span></div>
+        <div class="stat"><b>10</b><span>Writing</span></div>
+      </div>
+      <p style="margin-top:14px">Students answer one question at a time. At the end, the platform shows the general score, estimated level and skill profile.</p>
+      <div class="notice"><b>Teacher note:</b> Listening uses the Web Speech API. If the browser does not play audio, the teacher can read the sentence aloud.</div>
+    </div>
+  </section>
+
+  <section id="assessmentScreen" class="assessment hidden">
+    <div class="topbar">
+      <div class="meta"><span id="counter">Question 1 / 60</span><span id="scoreLive">A1+ / A2 Assessment</span></div>
+      <div class="progressWrap"><div class="progress" id="progress"></div></div>
+    </div>
+    <div class="card questionCard">
+      <div class="skillLabel"><span class="pill" id="skillPill">Skill</span><span class="pill" id="topicPill">Topic</span><span class="pill" id="typePill">Type</span></div>
+      <div id="passage" class="passage hidden"></div>
+      <div id="audioBox" class="audioBox hidden">
+        <button class="btn warn" id="playBtn" onclick="playAudio()">▶ Play audio</button>
+        <button class="btn secondary volumeBtn active" id="volNormalBtn" onclick="setAudioVolume(1)">Volume normal</button>
+        <button class="btn secondary volumeBtn" id="vol075Btn" onclick="setAudioVolume(0.75)">Volume 0.75</button>
+        <span class="small" id="audioNote">Selected volume: normal. You can listen again before answering.</span>
+      </div>
+      <div class="prompt" id="prompt"></div>
+      <div id="choices" class="choices"></div>
+      <div id="feedbackBox" class="feedbackBox hidden"></div>
+      <textarea id="answerBox" class="answerBox hidden" placeholder="Write your answer here..."></textarea>
+      <div class="nav">
+        <button class="btn secondary" onclick="prevQuestion()">Back</button>
+        <button class="btn" onclick="nextQuestion()" id="nextBtn">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultsScreen" class="hidden">
+    <div class="card">
+      <h2>Final report</h2>
+      <p>This report is diagnostic. It helps identify what the student controls and what needs reinforcement.</p>
+      <div class="levelBadge" id="levelBadge">Level</div>
+      <div class="scoreBig" id="gradeBox">0.0</div>
+      <p id="summaryText"></p>
+      <div class="resultsGrid" id="skillResults"></div>
+      <div class="footerBtns">
+        <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+        <button class="btn secondary" onclick="restartTest()">Restart assessment</button>
+        <button class="btn secondary" onclick="toggleReview()">Show / hide review</button>
+      </div>
+    </div>
+    <div class="review hidden" id="reviewBox"></div>
+  </section>
+</div>
+
+<script>
+const BASE_QUESTIONS = [
+  {
+    "id": "L1",
+    "skill": "Listening",
+    "topic": "Past simple + some/any",
+    "type": "mcq",
+    "prompt": "Listen and answer: Where did Sara go yesterday?",
+    "choices": [
+      "to the cinema",
+      "to the store",
+      "to the park",
+      "to school"
+    ],
+    "answer": "to the store",
+    "passage": null,
+    "audioText": "Yesterday, Sara went to the store. She bought some apples, but she didn't buy any bread because the bakery was closed.",
+    "explanation": "The audio says Sara went to the store.",
+    "patterns": []
+  },
+  {
+    "id": "L2",
+    "skill": "Listening",
+    "topic": "Some/any",
+    "type": "mcq",
+    "prompt": "Listen and answer: What did Sara buy?",
+    "choices": [
+      "some apples",
+      "any bread",
+      "some milk",
+      "a cake"
+    ],
+    "answer": "some apples",
+    "passage": null,
+    "audioText": "Yesterday, Sara went to the store. She bought some apples, but she didn't buy any bread because the bakery was closed.",
+    "explanation": "The audio says she bought some apples.",
+    "patterns": []
+  },
+  {
+    "id": "L3",
+    "skill": "Listening",
+    "topic": "Negative past simple",
+    "type": "mcq",
+    "prompt": "Listen and answer: Why didn’t Sara buy bread?",
+    "choices": [
+      "because she was tired",
+      "because the bakery was closed",
+      "because she had many apples",
+      "because she didn’t like bread"
+    ],
+    "answer": "because the bakery was closed",
+    "passage": null,
+    "audioText": "Yesterday, Sara went to the store. She bought some apples, but she didn't buy any bread because the bakery was closed.",
+    "explanation": "The reason is that the bakery was closed.",
+    "patterns": []
+  },
+  {
+    "id": "L4",
+    "skill": "Listening",
+    "topic": "Used to",
+    "type": "mcq",
+    "prompt": "Listen and answer: What did Tom use to do every afternoon?",
+    "choices": [
+      "play basketball",
+      "play football",
+      "watch TV",
+      "study English"
+    ],
+    "answer": "play football",
+    "passage": null,
+    "audioText": "When Tom was ten, he used to play football every afternoon. Now he plays basketball twice a week.",
+    "explanation": "The audio says Tom used to play football.",
+    "patterns": []
+  },
+  {
+    "id": "L5",
+    "skill": "Listening",
+    "topic": "Present contrast",
+    "type": "mcq",
+    "prompt": "Listen and answer: What does Tom do now?",
+    "choices": [
+      "He plays football every afternoon.",
+      "He plays basketball.",
+      "He studies every morning.",
+      "He goes to the store."
+    ],
+    "answer": "He plays basketball.",
+    "passage": null,
+    "audioText": "When Tom was ten, he used to play football every afternoon. Now he plays basketball twice a week.",
+    "explanation": "Now he plays basketball twice a week.",
+    "patterns": []
+  },
+  {
+    "id": "L6",
+    "skill": "Listening",
+    "topic": "Past continuous interrupted action",
+    "type": "mcq",
+    "prompt": "Listen and answer: What was the speaker doing when the phone rang?",
+    "choices": [
+      "watching TV",
+      "cooking dinner",
+      "doing homework",
+      "playing games"
+    ],
+    "answer": "doing homework",
+    "passage": null,
+    "audioText": "Last night, I was doing my homework when my phone rang. My sister was cooking dinner, and my parents were watching TV.",
+    "explanation": "The speaker was doing homework when the phone rang.",
+    "patterns": []
+  },
+  {
+    "id": "L7",
+    "skill": "Listening",
+    "topic": "Past continuous",
+    "type": "mcq",
+    "prompt": "Listen and answer: What was the sister doing?",
+    "choices": [
+      "cooking dinner",
+      "watching TV",
+      "doing homework",
+      "reading a book"
+    ],
+    "answer": "cooking dinner",
+    "passage": null,
+    "audioText": "Last night, I was doing my homework when my phone rang. My sister was cooking dinner, and my parents were watching TV.",
+    "explanation": "The sister was cooking dinner.",
+    "patterns": []
+  },
+  {
+    "id": "L8",
+    "skill": "Listening",
+    "topic": "Past continuous",
+    "type": "mcq",
+    "prompt": "Listen and answer: Who was watching TV?",
+    "choices": [
+      "the sister",
+      "the speaker",
+      "the parents",
+      "the teacher"
+    ],
+    "answer": "the parents",
+    "passage": null,
+    "audioText": "Last night, I was doing my homework when my phone rang. My sister was cooking dinner, and my parents were watching TV.",
+    "explanation": "The parents were watching TV.",
+    "patterns": []
+  },
+  {
+    "id": "L9",
+    "skill": "Listening",
+    "topic": "Comparatives",
+    "type": "mcq",
+    "prompt": "Listen and answer: Which backpack is cheaper?",
+    "choices": [
+      "the black backpack",
+      "the blue backpack",
+      "both backpacks",
+      "no backpack"
+    ],
+    "answer": "the blue backpack",
+    "passage": null,
+    "audioText": "The blue backpack is cheaper than the black backpack, but the black backpack is stronger and bigger.",
+    "explanation": "The blue backpack is cheaper.",
+    "patterns": []
+  },
+  {
+    "id": "L10",
+    "skill": "Listening",
+    "topic": "Comparatives",
+    "type": "mcq",
+    "prompt": "Listen and answer: Which backpack is stronger and bigger?",
+    "choices": [
+      "the red backpack",
+      "the blue backpack",
+      "the black backpack",
+      "the small backpack"
+    ],
+    "answer": "the black backpack",
+    "passage": null,
+    "audioText": "The blue backpack is cheaper than the black backpack, but the black backpack is stronger and bigger.",
+    "explanation": "The black backpack is stronger and bigger.",
+    "patterns": []
+  },
+  {
+    "id": "R1",
+    "skill": "Reading",
+    "topic": "Main idea",
+    "type": "mcq",
+    "prompt": "Read the text. What did Maya do last Saturday?",
+    "choices": [
+      "She went to school.",
+      "She visited her grandmother.",
+      "She bought a backpack.",
+      "She played football."
+    ],
+    "answer": "She visited her grandmother.",
+    "passage": "Last Saturday, Maya visited her grandmother. They cooked pasta together and watched a movie in the evening. Maya wanted some juice, but there wasn't any juice in the fridge. There were many apples on the table, so they made apple juice. Maya said it was the best drink of the day.",
+    "audioText": null,
+    "explanation": "The first sentence says Maya visited her grandmother.",
+    "patterns": []
+  },
+  {
+    "id": "R2",
+    "skill": "Reading",
+    "topic": "Past simple",
+    "type": "mcq",
+    "prompt": "Which sentence from the text is in the past simple?",
+    "choices": [
+      "They cooked pasta together.",
+      "There were many apples.",
+      "Maya wanted some juice.",
+      "It was the best drink."
+    ],
+    "answer": "They cooked pasta together.",
+    "passage": "Last Saturday, Maya visited her grandmother. They cooked pasta together and watched a movie in the evening. Maya wanted some juice, but there wasn't any juice in the fridge. There were many apples on the table, so they made apple juice. Maya said it was the best drink of the day.",
+    "audioText": null,
+    "explanation": "Cooked is a regular past simple verb.",
+    "patterns": []
+  },
+  {
+    "id": "R3",
+    "skill": "Reading",
+    "topic": "Some/any",
+    "type": "mcq",
+    "prompt": "Why is “any” correct in “there wasn’t any juice”?",
+    "choices": [
+      "because it is a positive sentence",
+      "because it is a question",
+      "because it is a negative sentence",
+      "because juice is plural"
+    ],
+    "answer": "because it is a negative sentence",
+    "passage": "Last Saturday, Maya visited her grandmother. They cooked pasta together and watched a movie in the evening. Maya wanted some juice, but there wasn't any juice in the fridge. There were many apples on the table, so they made apple juice. Maya said it was the best drink of the day.",
+    "audioText": null,
+    "explanation": "Any is commonly used in negative sentences.",
+    "patterns": []
+  },
+  {
+    "id": "R4",
+    "skill": "Reading",
+    "topic": "Countable nouns",
+    "type": "mcq",
+    "prompt": "Which word from the text is countable?",
+    "choices": [
+      "juice",
+      "pasta",
+      "apples",
+      "water"
+    ],
+    "answer": "apples",
+    "passage": "Last Saturday, Maya visited her grandmother. They cooked pasta together and watched a movie in the evening. Maya wanted some juice, but there wasn't any juice in the fridge. There were many apples on the table, so they made apple juice. Maya said it was the best drink of the day.",
+    "audioText": null,
+    "explanation": "Apples can be counted: one apple, two apples.",
+    "patterns": []
+  },
+  {
+    "id": "R5",
+    "skill": "Reading",
+    "topic": "Superlatives",
+    "type": "mcq",
+    "prompt": "What does “the best drink” mean?",
+    "choices": [
+      "It was a bad drink.",
+      "No other drink was better.",
+      "It was cheaper than water.",
+      "It was not a drink."
+    ],
+    "answer": "No other drink was better.",
+    "passage": "Last Saturday, Maya visited her grandmother. They cooked pasta together and watched a movie in the evening. Maya wanted some juice, but there wasn't any juice in the fridge. There were many apples on the table, so they made apple juice. Maya said it was the best drink of the day.",
+    "audioText": null,
+    "explanation": "Best is the superlative form of good.",
+    "patterns": []
+  },
+  {
+    "id": "R6",
+    "skill": "Reading",
+    "topic": "Used to",
+    "type": "mcq",
+    "prompt": "What did Diego use to do every morning?",
+    "choices": [
+      "study online",
+      "walk to school with his cousins",
+      "buy a smartphone",
+      "move to the city"
+    ],
+    "answer": "walk to school with his cousins",
+    "passage": "When Diego was a child, he used to live in a small village. He used to walk to school with his cousins every morning. He didn't use to have a phone, so he played outside after class. Last year, Diego moved to the city and bought his first smartphone. Now he doesn't walk to school because he studies online.",
+    "audioText": null,
+    "explanation": "The text says he used to walk to school with his cousins every morning.",
+    "patterns": []
+  },
+  {
+    "id": "R7",
+    "skill": "Reading",
+    "topic": "Past habit vs event",
+    "type": "mcq",
+    "prompt": "Which sentence describes a past habit?",
+    "choices": [
+      "He bought his first smartphone.",
+      "He moved to the city.",
+      "He used to walk to school.",
+      "He studies online."
+    ],
+    "answer": "He used to walk to school.",
+    "passage": "When Diego was a child, he used to live in a small village. He used to walk to school with his cousins every morning. He didn't use to have a phone, so he played outside after class. Last year, Diego moved to the city and bought his first smartphone. Now he doesn't walk to school because he studies online.",
+    "audioText": null,
+    "explanation": "Used to shows a past habit that is no longer true.",
+    "patterns": []
+  },
+  {
+    "id": "R8",
+    "skill": "Reading",
+    "topic": "Negative used to",
+    "type": "mcq",
+    "prompt": "What was NOT true about Diego as a child?",
+    "choices": [
+      "He lived in a village.",
+      "He walked to school.",
+      "He had a phone.",
+      "He played outside."
+    ],
+    "answer": "He had a phone.",
+    "passage": "When Diego was a child, he used to live in a small village. He used to walk to school with his cousins every morning. He didn't use to have a phone, so he played outside after class. Last year, Diego moved to the city and bought his first smartphone. Now he doesn't walk to school because he studies online.",
+    "audioText": null,
+    "explanation": "The text says he didn’t use to have a phone.",
+    "patterns": []
+  },
+  {
+    "id": "R9",
+    "skill": "Reading",
+    "topic": "Context meaning",
+    "type": "mcq",
+    "prompt": "Why doesn’t Diego walk to school now?",
+    "choices": [
+      "because he is a child",
+      "because he lives in a village",
+      "because he studies online",
+      "because he has many cousins"
+    ],
+    "answer": "because he studies online",
+    "passage": "When Diego was a child, he used to live in a small village. He used to walk to school with his cousins every morning. He didn't use to have a phone, so he played outside after class. Last year, Diego moved to the city and bought his first smartphone. Now he doesn't walk to school because he studies online.",
+    "audioText": null,
+    "explanation": "Now he studies online.",
+    "patterns": []
+  },
+  {
+    "id": "R10",
+    "skill": "Reading",
+    "topic": "Past simple",
+    "type": "mcq",
+    "prompt": "Which action happened last year?",
+    "choices": [
+      "Diego used to live in a small village.",
+      "Diego moved to the city.",
+      "Diego used to walk to school.",
+      "Diego played outside after class."
+    ],
+    "answer": "Diego moved to the city.",
+    "passage": "When Diego was a child, he used to live in a small village. He used to walk to school with his cousins every morning. He didn't use to have a phone, so he played outside after class. Last year, Diego moved to the city and bought his first smartphone. Now he doesn't walk to school because he studies online.",
+    "audioText": null,
+    "explanation": "The text says: Last year, Diego moved to the city.",
+    "patterns": []
+  },
+  {
+    "id": "R11",
+    "skill": "Reading",
+    "topic": "Past continuous interrupted action",
+    "type": "mcq",
+    "prompt": "What were the students doing when the lights went off?",
+    "choices": [
+      "answering a quiz",
+      "listening to the guide",
+      "eating lunch",
+      "playing outside"
+    ],
+    "answer": "listening to the guide",
+    "passage": "Our class went to a science museum yesterday. At 10:00, we were listening to the guide when the lights went off. Some students were scared, but the guide was calm. The museum was larger than our school library and more interesting than our last trip. After lunch, we answered a quiz. There weren't many difficult questions, but there was a lot of new vocabulary.",
+    "audioText": null,
+    "explanation": "They were listening to the guide when the lights went off.",
+    "patterns": []
+  },
+  {
+    "id": "R12",
+    "skill": "Reading",
+    "topic": "Was/were",
+    "type": "mcq",
+    "prompt": "How was the guide during the problem?",
+    "choices": [
+      "scared",
+      "calm",
+      "angry",
+      "late"
+    ],
+    "answer": "calm",
+    "passage": "Our class went to a science museum yesterday. At 10:00, we were listening to the guide when the lights went off. Some students were scared, but the guide was calm. The museum was larger than our school library and more interesting than our last trip. After lunch, we answered a quiz. There weren't many difficult questions, but there was a lot of new vocabulary.",
+    "audioText": null,
+    "explanation": "The text says the guide was calm.",
+    "patterns": []
+  },
+  {
+    "id": "R13",
+    "skill": "Reading",
+    "topic": "Comparatives",
+    "type": "mcq",
+    "prompt": "The museum was larger than what?",
+    "choices": [
+      "the classroom",
+      "the school library",
+      "the city",
+      "the guide"
+    ],
+    "answer": "the school library",
+    "passage": "Our class went to a science museum yesterday. At 10:00, we were listening to the guide when the lights went off. Some students were scared, but the guide was calm. The museum was larger than our school library and more interesting than our last trip. After lunch, we answered a quiz. There weren't many difficult questions, but there was a lot of new vocabulary.",
+    "audioText": null,
+    "explanation": "The museum was larger than the school library.",
+    "patterns": []
+  },
+  {
+    "id": "R14",
+    "skill": "Reading",
+    "topic": "Much/many/a lot of",
+    "type": "mcq",
+    "prompt": "What does the text say about the questions?",
+    "choices": [
+      "There were many difficult questions.",
+      "There weren’t many difficult questions.",
+      "There wasn’t any quiz.",
+      "There was much difficult questions."
+    ],
+    "answer": "There weren’t many difficult questions.",
+    "passage": "Our class went to a science museum yesterday. At 10:00, we were listening to the guide when the lights went off. Some students were scared, but the guide was calm. The museum was larger than our school library and more interesting than our last trip. After lunch, we answered a quiz. There weren't many difficult questions, but there was a lot of new vocabulary.",
+    "audioText": null,
+    "explanation": "The text says there were not many difficult questions.",
+    "patterns": []
+  },
+  {
+    "id": "R15",
+    "skill": "Reading",
+    "topic": "Vocabulary in context",
+    "type": "mcq",
+    "prompt": "What was new after lunch?",
+    "choices": [
+      "a lot of vocabulary",
+      "many museums",
+      "some juice",
+      "a phone"
+    ],
+    "answer": "a lot of vocabulary",
+    "passage": "Our class went to a science museum yesterday. At 10:00, we were listening to the guide when the lights went off. Some students were scared, but the guide was calm. The museum was larger than our school library and more interesting than our last trip. After lunch, we answered a quiz. There weren't many difficult questions, but there was a lot of new vocabulary.",
+    "audioText": null,
+    "explanation": "The text says there was a lot of new vocabulary.",
+    "patterns": []
+  },
+  {
+    "id": "G1",
+    "skill": "Grammar in Use",
+    "topic": "Past simple use",
+    "type": "mcq",
+    "prompt": "Choose the correct sentence.",
+    "choices": [
+      "I visit my aunt yesterday.",
+      "I visited my aunt yesterday.",
+      "I visiting my aunt yesterday.",
+      "I was visit my aunt yesterday."
+    ],
+    "answer": "I visited my aunt yesterday.",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use past simple for completed actions in the past.",
+    "patterns": []
+  },
+  {
+    "id": "G2",
+    "skill": "Grammar in Use",
+    "topic": "Regular past",
+    "type": "mcq",
+    "prompt": "Choose the correct past form of “study”.",
+    "choices": [
+      "studys",
+      "studyed",
+      "studied",
+      "studying"
+    ],
+    "answer": "studied",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Consonant + y changes to -ied: study → studied.",
+    "patterns": []
+  },
+  {
+    "id": "G3",
+    "skill": "Grammar in Use",
+    "topic": "Irregular past",
+    "type": "mcq",
+    "prompt": "Choose the correct past form of “go”.",
+    "choices": [
+      "goed",
+      "goes",
+      "went",
+      "going"
+    ],
+    "answer": "went",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Go is irregular: go → went.",
+    "patterns": []
+  },
+  {
+    "id": "G4",
+    "skill": "Grammar in Use",
+    "topic": "Negative past simple",
+    "type": "mcq",
+    "prompt": "Complete: She _____ TV last night.",
+    "choices": [
+      "didn’t watched",
+      "didn’t watch",
+      "wasn’t watch",
+      "doesn’t watched"
+    ],
+    "answer": "didn’t watch",
+    "passage": null,
+    "audioText": null,
+    "explanation": "After didn’t, use the base verb: didn’t watch.",
+    "patterns": []
+  },
+  {
+    "id": "G5",
+    "skill": "Grammar in Use",
+    "topic": "Past simple questions",
+    "type": "mcq",
+    "prompt": "Complete: _____ they cook dinner yesterday?",
+    "choices": [
+      "Do",
+      "Did",
+      "Were",
+      "Was"
+    ],
+    "answer": "Did",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use Did + subject + base verb for past simple questions.",
+    "patterns": []
+  },
+  {
+    "id": "G6",
+    "skill": "Grammar in Use",
+    "topic": "Was/were",
+    "type": "mcq",
+    "prompt": "Complete: They _____ at the park last Sunday.",
+    "choices": [
+      "was",
+      "were",
+      "is",
+      "are"
+    ],
+    "answer": "were",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use were with they/we/you in the past.",
+    "patterns": []
+  },
+  {
+    "id": "G7",
+    "skill": "Grammar in Use",
+    "topic": "Was/were negative",
+    "type": "mcq",
+    "prompt": "Complete: I _____ tired yesterday.",
+    "choices": [
+      "weren’t",
+      "wasn’t",
+      "am not",
+      "don’t"
+    ],
+    "answer": "wasn’t",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use wasn’t with I/he/she/it in the past.",
+    "patterns": []
+  },
+  {
+    "id": "G8",
+    "skill": "Grammar in Use",
+    "topic": "There was/were",
+    "type": "mcq",
+    "prompt": "Complete: There _____ many people at the concert.",
+    "choices": [
+      "was",
+      "were",
+      "is",
+      "has"
+    ],
+    "answer": "were",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use there were with plural nouns.",
+    "patterns": []
+  },
+  {
+    "id": "G9",
+    "skill": "Grammar in Use",
+    "topic": "Past continuous",
+    "type": "mcq",
+    "prompt": "Complete: We _____ soccer at 5 p.m. yesterday.",
+    "choices": [
+      "was playing",
+      "were playing",
+      "played",
+      "did playing"
+    ],
+    "answer": "were playing",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use were + verb-ing for past continuous.",
+    "patterns": []
+  },
+  {
+    "id": "G10",
+    "skill": "Grammar in Use",
+    "topic": "Interrupted actions",
+    "type": "mcq",
+    "prompt": "Complete: I was walking home _____ it started to rain.",
+    "choices": [
+      "because",
+      "than",
+      "when",
+      "any"
+    ],
+    "answer": "when",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use when to introduce the interrupting action.",
+    "patterns": []
+  },
+  {
+    "id": "G11",
+    "skill": "Grammar in Use",
+    "topic": "Past simple vs past continuous",
+    "type": "mcq",
+    "prompt": "Choose the best option: The phone rang while I _____.",
+    "choices": [
+      "slept",
+      "was sleeping",
+      "sleep",
+      "were sleeping"
+    ],
+    "answer": "was sleeping",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use past continuous for the longer action in progress.",
+    "patterns": []
+  },
+  {
+    "id": "G12",
+    "skill": "Grammar in Use",
+    "topic": "Some in positive sentences",
+    "type": "mcq",
+    "prompt": "Complete: There are _____ oranges on the table.",
+    "choices": [
+      "any",
+      "some",
+      "much",
+      "an"
+    ],
+    "answer": "some",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Some is commonly used in positive sentences.",
+    "patterns": []
+  },
+  {
+    "id": "G13",
+    "skill": "Grammar in Use",
+    "topic": "Any in negatives",
+    "type": "mcq",
+    "prompt": "Complete: We don’t have _____ milk.",
+    "choices": [
+      "some",
+      "any",
+      "many",
+      "a"
+    ],
+    "answer": "any",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Any is commonly used in negative sentences.",
+    "patterns": []
+  },
+  {
+    "id": "G14",
+    "skill": "Grammar in Use",
+    "topic": "Any in questions",
+    "type": "mcq",
+    "prompt": "Complete: Do you have _____ pencils?",
+    "choices": [
+      "some",
+      "any",
+      "a",
+      "much"
+    ],
+    "answer": "any",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Any is commonly used in questions.",
+    "patterns": []
+  },
+  {
+    "id": "G15",
+    "skill": "Grammar in Use",
+    "topic": "Some in requests",
+    "type": "mcq",
+    "prompt": "Complete: Can I have _____ water, please?",
+    "choices": [
+      "any",
+      "some",
+      "many",
+      "an"
+    ],
+    "answer": "some",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Some can be used in requests and offers.",
+    "patterns": []
+  },
+  {
+    "id": "G16",
+    "skill": "Grammar in Use",
+    "topic": "Articles a/an",
+    "type": "mcq",
+    "prompt": "Complete: She wrote _____ email.",
+    "choices": [
+      "a",
+      "an",
+      "some",
+      "any"
+    ],
+    "answer": "an",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Email starts with a vowel sound, so use an.",
+    "patterns": []
+  },
+  {
+    "id": "G17",
+    "skill": "Grammar in Use",
+    "topic": "Countable/uncountable",
+    "type": "match",
+    "prompt": "Match the noun with its category: “rice”",
+    "choices": [
+      "countable",
+      "uncountable",
+      "plural only",
+      "comparative"
+    ],
+    "answer": "uncountable",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Rice is uncountable in English.",
+    "patterns": []
+  },
+  {
+    "id": "G18",
+    "skill": "Grammar in Use",
+    "topic": "Many/much",
+    "type": "mcq",
+    "prompt": "Complete: How _____ books do you have?",
+    "choices": [
+      "much",
+      "many",
+      "some",
+      "a lot"
+    ],
+    "answer": "many",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use many with countable plural nouns.",
+    "patterns": []
+  },
+  {
+    "id": "G19",
+    "skill": "Grammar in Use",
+    "topic": "Many/much",
+    "type": "mcq",
+    "prompt": "Complete: I don’t have _____ time today.",
+    "choices": [
+      "many",
+      "much",
+      "any many",
+      "a"
+    ],
+    "answer": "much",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use much with uncountable nouns like time.",
+    "patterns": []
+  },
+  {
+    "id": "G20",
+    "skill": "Grammar in Use",
+    "topic": "Comparatives",
+    "type": "mcq",
+    "prompt": "Complete: My phone is _____ than your phone.",
+    "choices": [
+      "new",
+      "newer",
+      "newest",
+      "the new"
+    ],
+    "answer": "newer",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use comparative adjective + than to compare two things.",
+    "patterns": []
+  },
+  {
+    "id": "G21",
+    "skill": "Grammar in Use",
+    "topic": "Superlatives",
+    "type": "mcq",
+    "prompt": "Complete: This is _____ restaurant in town.",
+    "choices": [
+      "better",
+      "the best",
+      "best than",
+      "gooder"
+    ],
+    "answer": "the best",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Best is the superlative form of good.",
+    "patterns": []
+  },
+  {
+    "id": "G22",
+    "skill": "Grammar in Use",
+    "topic": "Long comparatives",
+    "type": "mcq",
+    "prompt": "Complete: English is _____ than I thought.",
+    "choices": [
+      "interestinger",
+      "more interesting",
+      "the most interesting",
+      "interestingest"
+    ],
+    "answer": "more interesting",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use more with many longer adjectives.",
+    "patterns": []
+  },
+  {
+    "id": "G23",
+    "skill": "Grammar in Use",
+    "topic": "Used to affirmative",
+    "type": "mcq",
+    "prompt": "Complete: I _____ cartoons when I was younger.",
+    "choices": [
+      "use to watched",
+      "used to watch",
+      "used watch",
+      "was used watch"
+    ],
+    "answer": "used to watch",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Used to + base verb shows a past habit.",
+    "patterns": []
+  },
+  {
+    "id": "G24",
+    "skill": "Grammar in Use",
+    "topic": "Used to question",
+    "type": "mcq",
+    "prompt": "Complete: _____ you use to play outside?",
+    "choices": [
+      "Did",
+      "Were",
+      "Was",
+      "Do"
+    ],
+    "answer": "Did",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use Did + subject + use to + base verb in questions.",
+    "patterns": []
+  },
+  {
+    "id": "G25",
+    "skill": "Grammar in Use",
+    "topic": "Past habit vs completed action",
+    "type": "mcq",
+    "prompt": "Choose the best option: Last night, we _____ a movie.",
+    "choices": [
+      "used to watch",
+      "watched",
+      "were use to watch",
+      "watching"
+    ],
+    "answer": "watched",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Last night is a specific completed time, so use past simple.",
+    "patterns": []
+  },
+  {
+    "id": "W1",
+    "skill": "Writing",
+    "topic": "Past simple negative",
+    "type": "writing",
+    "prompt": "Rewrite in the negative: “I watched TV yesterday.”",
+    "choices": [],
+    "answer": "I didn’t watch TV yesterday.",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use did not/didn’t + base verb.",
+    "patterns": [
+      "^i did(?: not|n't) watch tv yesterday$"
+    ]
+  },
+  {
+    "id": "W2",
+    "skill": "Writing",
+    "topic": "Past simple question",
+    "type": "writing",
+    "prompt": "Write a question with these words: “she / visit / her grandmother / last weekend”",
+    "choices": [],
+    "answer": "Did she visit her grandmother last weekend?",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use Did + subject + base verb.",
+    "patterns": [
+      "^did she visit her grandmother last weekend$",
+      "^did she visit her grandma last weekend$"
+    ]
+  },
+  {
+    "id": "W3",
+    "skill": "Writing",
+    "topic": "Past continuous interrupted action",
+    "type": "writing",
+    "prompt": "Complete as one sentence: “She was cooking / the phone rang.”",
+    "choices": [],
+    "answer": "She was cooking when the phone rang.",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use past continuous + when + past simple.",
+    "patterns": [
+      "^she was cooking when the phone rang$"
+    ]
+  },
+  {
+    "id": "W4",
+    "skill": "Writing",
+    "topic": "Used to affirmative",
+    "type": "writing",
+    "prompt": "Write a sentence with “used to”: “we / play football / every Sunday”",
+    "choices": [],
+    "answer": "We used to play football every Sunday.",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Used to + base verb describes a past habit.",
+    "patterns": [
+      "^we used to play football every sunday$",
+      "^we used to play soccer every sunday$"
+    ]
+  },
+  {
+    "id": "W5",
+    "skill": "Writing",
+    "topic": "There were + any",
+    "type": "writing",
+    "prompt": "Write the negative sentence: “There were apples in the store.”",
+    "choices": [],
+    "answer": "There weren’t any apples in the store.",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use weren’t any with plural nouns in negative sentences.",
+    "patterns": [
+      "^there were(?: not|n't) any apples in the store$"
+    ]
+  },
+  {
+    "id": "W6",
+    "skill": "Writing",
+    "topic": "Comparatives",
+    "type": "writing",
+    "prompt": "Write a comparison: “my brother / tall / me”",
+    "choices": [],
+    "answer": "My brother is taller than me.",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use comparative adjective + than.",
+    "patterns": [
+      "^my brother is taller than me$",
+      "^my brother is taller than i am$"
+    ]
+  },
+  {
+    "id": "W7",
+    "skill": "Writing",
+    "topic": "Superlatives",
+    "type": "writing",
+    "prompt": "Complete the sentence: “This is ________ interesting book.”",
+    "choices": [],
+    "answer": "This is the most interesting book.",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Use the most with longer adjectives.",
+    "patterns": [
+      "^this is the most interesting book$"
+    ]
+  },
+  {
+    "id": "W8",
+    "skill": "Writing",
+    "topic": "Some in positive sentences",
+    "type": "writing",
+    "prompt": "Write a positive sentence with “some bread” and “yesterday”.",
+    "choices": [],
+    "answer": "I bought some bread yesterday.",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Some is used naturally in positive sentences.",
+    "patterns": [
+      "^i bought some bread yesterday$",
+      "^we bought some bread yesterday$",
+      "^she bought some bread yesterday$",
+      "^he bought some bread yesterday$",
+      "^they bought some bread yesterday$"
+    ]
+  },
+  {
+    "id": "W9",
+    "skill": "Writing",
+    "topic": "Much with uncountables",
+    "type": "writing",
+    "prompt": "Correct the sentence: “I don’t have many time today.”",
+    "choices": [],
+    "answer": "I don’t have much time today.",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Time is uncountable, so use much.",
+    "patterns": [
+      "^i do(?: not|n't) have much time today$"
+    ]
+  },
+  {
+    "id": "W10",
+    "skill": "Writing",
+    "topic": "Past simple vs used to",
+    "type": "writing",
+    "prompt": "Write a past habit sentence with “people / write letters”.",
+    "choices": [],
+    "answer": "People used to write letters.",
+    "passage": null,
+    "audioText": null,
+    "explanation": "Used to expresses a past habit or past state that is not common now.",
+    "patterns": [
+      "^people used to write letters$"
+    ]
+  }
+];
+let questions = [];
+let current = 0;
+let answers = {};
+let selectedVoice = null;
+let audioVolume = 1;
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function prepareQuestions(){
+  const order = ['Listening','Reading','Grammar in Use','Writing'];
+  questions = [];
+  order.forEach(skill => {
+    const block = BASE_QUESTIONS.filter(q=>q.skill===skill).map(q=> ({...q, choices: q.choices ? shuffle(q.choices) : []}));
+    questions.push(...shuffle(block));
+  });
+}
+function startTest(){
+  prepareQuestions(); current=0; answers={};
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('assessmentScreen').classList.remove('hidden');
+  document.getElementById('resultsScreen').classList.add('hidden');
+  loadVoices(); renderQuestion();
+}
+function restartTest(){
+  speechSynthesis.cancel(); startTest(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderQuestion(){
+  speechSynthesis.cancel();
+  const q = questions[current];
+  document.getElementById('counter').textContent = `Question ${current+1} / ${questions.length}`;
+  document.getElementById('progress').style.width = `${((current)/questions.length)*100}%`;
+  document.getElementById('skillPill').textContent = q.skill;
+  document.getElementById('topicPill').textContent = q.topic;
+  document.getElementById('typePill').textContent = q.type === 'mcq' ? 'Multiple choice' : q.type === 'match' ? 'Matching' : 'Controlled writing';
+  document.getElementById('prompt').textContent = q.prompt;
+  const passage = document.getElementById('passage');
+  if(q.passage){ passage.textContent = q.passage; passage.classList.remove('hidden'); } else { passage.classList.add('hidden'); passage.textContent=''; }
+  const audioBox = document.getElementById('audioBox');
+  if(q.audioText){ audioBox.classList.remove('hidden'); setAudioVolume(audioVolume); } else { audioBox.classList.add('hidden'); }
+  const choices = document.getElementById('choices');
+  const answerBox = document.getElementById('answerBox');
+  const feedbackBox = document.getElementById('feedbackBox');
+  choices.innerHTML = '';
+  feedbackBox.className = 'feedbackBox hidden';
+  feedbackBox.textContent = '';
+  answerBox.classList.add('hidden');
+  answerBox.value = answers[q.id]?.text || '';
+  if(q.type === 'writing'){
+    answerBox.classList.remove('hidden');
+    answerBox.oninput = () => { answers[q.id] = { text: answerBox.value }; };
+  } else {
+    const alreadyAnswered = !!answers[q.id]?.choice;
+    q.choices.forEach(choice => {
+      const isSelected = answers[q.id]?.choice === choice;
+      const wasCorrect = alreadyAnswered && answers[q.id]?.choice === q.answer;
+      const b = document.createElement('button');
+      b.className = 'choice' + (isSelected ? ' selected' : '') + (alreadyAnswered ? ' locked' : '');
+      if(isSelected && alreadyAnswered) b.classList.add(wasCorrect ? 'correctChoice' : 'wrongChoice');
+      b.textContent = choice;
+      b.disabled = alreadyAnswered;
+      b.onclick = () => {
+        if(answers[q.id]?.choice) return;
+        const correct = choice === q.answer;
+        answers[q.id] = {choice, locked:true, correct};
+        renderQuestion();
+      };
+      choices.appendChild(b);
+    });
+    if(alreadyAnswered){
+      const correct = answers[q.id].choice === q.answer;
+      feedbackBox.className = 'feedbackBox ' + (correct ? 'ok' : 'bad');
+      feedbackBox.textContent = correct
+        ? 'Correct. Your answer has been saved and cannot be changed.'
+        : 'Incorrect. Your answer has been saved and cannot be changed.';
+    }
+  }
+  document.getElementById('nextBtn').textContent = current === questions.length-1 ? 'Finish' : 'Next';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextQuestion(){
+  const q = questions[current];
+  if(q.type === 'writing') answers[q.id] = { text: document.getElementById('answerBox').value };
+  if(current < questions.length-1){ current++; renderQuestion(); } else { finishTest(); }
+}
+function prevQuestion(){
+  if(current>0){
+    const q = questions[current];
+    if(q.type === 'writing') answers[q.id] = { text: document.getElementById('answerBox').value };
+    current--; renderQuestion();
+  }
+}
+function normalizeText(s){
+  return (s||'').toLowerCase().replace(/[’]/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+}
+function isCorrect(q){
+  const a = answers[q.id];
+  if(!a) return false;
+  if(q.type === 'writing'){
+    const txt = normalizeText(a.text);
+    return (q.patterns||[]).some(p => new RegExp(p,'i').test(txt));
+  }
+  return a.choice === q.answer;
+}
+function getUserAnswer(q){
+  const a = answers[q.id];
+  if(!a) return 'No answer';
+  return q.type === 'writing' ? (a.text || 'No answer') : (a.choice || 'No answer');
+}
+function band(percent){
+  if(percent >= 90) return {label:'A2 solid control', note:'Excellent control for this level. The student understands and uses the target structures with confidence.'};
+  if(percent >= 75) return {label:'A2 developing', note:'Good performance. The student can work with A2 tasks, but still needs accuracy practice.'};
+  if(percent >= 60) return {label:'A1+ consolidated', note:'Basic control is visible. The student understands familiar grammar, but needs more practice in context.'};
+  if(percent >= 40) return {label:'A1 reinforcement', note:'The student recognizes some structures, but needs guided practice before moving confidently to A2.'};
+  return {label:'A1 foundations needed', note:'The student needs strong reinforcement of basic grammar, vocabulary and sentence construction.'};
+}
+function finishTest(){
+  speechSynthesis.cancel();
+  let correct = 0;
+  const skillData = {};
+  questions.forEach(q=>{
+    const ok = isCorrect(q); if(ok) correct++;
+    if(!skillData[q.skill]) skillData[q.skill] = {total:0, correct:0};
+    skillData[q.skill].total++; if(ok) skillData[q.skill].correct++;
+  });
+  const percent = Math.round((correct / questions.length) * 100);
+  const grade = ((correct / questions.length) * 5).toFixed(1);
+  const overall = band(percent);
+  document.getElementById('assessmentScreen').classList.add('hidden');
+  document.getElementById('resultsScreen').classList.remove('hidden');
+  document.getElementById('levelBadge').textContent = overall.label;
+  document.getElementById('gradeBox').textContent = `${grade} / 5.0`;
+  document.getElementById('summaryText').innerHTML = `<b>${correct}/${questions.length} correct answers (${percent}%).</b> ${overall.note}`;
+  const skillResults = document.getElementById('skillResults'); skillResults.innerHTML='';
+  Object.keys(skillData).forEach(skill=>{
+    const d=skillData[skill]; const p=Math.round((d.correct/d.total)*100); const b=band(p);
+    const div=document.createElement('div'); div.className='resultCard';
+    div.innerHTML = `<h3>${skill}</h3><p><b>${d.correct}/${d.total}</b> correct answers — ${p}%</p><div class="bar"><span style="width:${p}%"></span></div><p><b>${b.label}</b><br>${b.note}</p>`;
+    skillResults.appendChild(div);
+  });
+  buildReview();
+  document.getElementById('progress').style.width='100%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function buildReview(){
+  const box=document.getElementById('reviewBox'); box.innerHTML='';
+  questions.forEach((q,i)=>{
+    const ok=isCorrect(q);
+    const div=document.createElement('div'); div.className='reviewItem';
+    div.innerHTML = `<div class="${ok?'correct':'wrong'}">${ok?'✓ Correct':'✗ Needs review'} — Q${i+1} · ${q.skill} · ${q.topic}</div>
+      <p><b>Question:</b> ${escapeHtml(q.prompt)}</p>
+      <p><b>Your answer:</b> ${escapeHtml(getUserAnswer(q))}</p>
+      <p><b>Expected answer:</b> ${escapeHtml(q.answer || '')}</p>
+      <p class="small">${escapeHtml(q.explanation || '')}</p>`;
+    box.appendChild(div);
+  });
+}
+function toggleReview(){ document.getElementById('reviewBox').classList.toggle('hidden'); }
+function escapeHtml(str){return String(str).replace(/[&<>'"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function loadVoices(){
+  const voices = speechSynthesis.getVoices();
+  selectedVoice = voices.find(v=>/en-US|en-GB|English/i.test(v.lang + ' ' + v.name)) || voices[0] || null;
+}
+if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged = loadVoices; }
+function setAudioVolume(vol){
+  audioVolume = Number(vol) || 1;
+  const normalBtn = document.getElementById('volNormalBtn');
+  const lowBtn = document.getElementById('vol075Btn');
+  const note = document.getElementById('audioNote');
+  if(normalBtn && lowBtn){
+    normalBtn.classList.toggle('active', audioVolume === 1);
+    lowBtn.classList.toggle('active', audioVolume === 0.75);
+  }
+  if(note){
+    note.textContent = audioVolume === 1
+      ? 'Selected volume: normal. You can listen again before answering.'
+      : 'Selected volume: 0.75. You can listen again before answering.';
+  }
+}
+function playAudio(){
+  const q = questions[current]; if(!q || !q.audioText) return;
+  if(!('speechSynthesis' in window)){ alert('Audio is not supported in this browser. The teacher can read the sentence aloud.'); return; }
+  speechSynthesis.cancel(); loadVoices();
+  const u = new SpeechSynthesisUtterance(q.audioText);
+  u.lang = 'en-US'; u.rate = 0.82; u.pitch = 1; u.volume = audioVolume; if(selectedVoice) u.voice = selectedVoice;
+  speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>
